@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ativos e Riscos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #555555;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .card-principal {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 20, 40, 0.3), 
+                        0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 600;
+            color: #003c7d;
+            letter-spacing: -0.02em;
+            border-left: 8px solid #346395;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .alunos {
+            font-size: 1.2rem;
+            color: #1e3a5f;
+            background: #e9eff9;
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            margin: 0.75rem 0 2.5rem 1rem;
+            box-shadow: inset 0 1px 4px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.05);
+            font-weight: 450;
+        }
+
+        .alunos strong {
+            font-weight: 600;
+            color: #0a2a44;
+        }
+
+        .grade-ativos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .ativo-card {
+            background: white;
+            border-radius: 2rem 2rem 1.8rem 1.8rem;
+            box-shadow: 0 15px 30px -8px rgba(0, 30, 60, 0.25);
+            transition: box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cabecalho-ativo {
+            background: #003c7d;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .cabecalho-ativo h2 {
+            color: white;
+            font-weight: 600;
+            font-size: 1.7rem;
+            letter-spacing: -0.01em;
+            word-break: break-word;
+        }
+
+        .conteudo-ativo {
+            padding: 1.8rem 1.5rem 2rem;
+            background: white;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .detalhe {
+            border-bottom: 1px dashed #cbd6e4;
+            padding-bottom: 0.8rem;
+        }
+
+        .detalhe:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .rotulo {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            color: #4a6f8f;
+            margin-bottom: 0.25rem;
+        }
+
+        .valor {
+            font-size: 1.1rem;
+            color: #0a2a44;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .valor.risco {
+            color: #ff0000;
+            font-weight: 600;
+        }
+
+        .valor.principio {
+            display: inline-block;
+            background: #e1ecf9;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #134079;
+            font-size: 1rem;
+            border: 1px solid #aac3da;
+        }
+
+        .descricao-risco {
+            background: #f8fbfe;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            margin-top: 0.2rem;
+            color: #1f3a57;
+            font-style: italic;
+            border-left: 4px solid #1e5f9e;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-principal">
+        <h1>Identificação de ativos de informação e riscos</h1>
+        <div class="alunos">
+            <strong>Grupo:</strong> Matheus Luiz, Cauã Diniz, Caio de Sousa Prieto, Ryan Dias
+        </div>
+
+        <div class="grade-ativos">
+            <!-- Ativo 1: Sistema Acadêmico -->
+            <div class="ativo-card">
+                <div class="cabecalho-ativo">
+                    <h2>📘 Sistema Acadêmico</h2>
+                </div>
+                <div class="conteudo-ativo">
+                    <div class="detalhe">
+                        <div class="rotulo">⚠️ Risco:</div>
+                        <div class="valor risco">Ataque de ransomware</div>
+                        <div class="descricao-risco">
+                            <strong>O que pode acontecer:</strong> Criptografia dos dados do sistema (notas, matrículas, históricos) por malware, bloqueando o acesso de alunos e professores.
+                        </div>
+                    </div>
+                    <div class="detalhe">
+                        <div class="rotulo">📉 Impacto</div>
+                        <div class="valor">Paralisação de processos acadêmicos, perda de prazos, retrabalho e danos à reputação da instituição.</div>
+                    </div>
+                    <div class="detalhe">
+                        <div class="rotulo">🔒 Princípio afetado</div>
+                        <div class="valor principio">Disponibilidade</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ativo 2: Banco de Dados de Alunos -->
+            <div class="ativo-card">
+                <div class="cabecalho-ativo">
+                    <h2>🗄️ Banco de Dados de Alunos</h2>
+                </div>
+                <div class="conteudo-ativo">
+                    <div class="detalhe">
+                        <div class="rotulo">⚠️ Risco:</div>
+                        <div class="valor risco">Vazamento de dados pessoais</div>
+                        <div class="descricao-risco">
+                            <strong>O que pode acontecer:</strong> Acesso não autorizado ou falha de segurança expõe informações como CPF, endereços, notas e dados bancários.
+                        </div>
+                    </div>
+                    <div class="detalhe">
+                        <div class="rotulo">📉 Impacto</div>
+                        <div class="valor">Violação da privacidade dos alunos, multas por descumprimento da LGPD, desconfiança e possíveis processos judiciais.</div>
+                    </div>
+                    <div class="detalhe">
+                        <div class="rotulo">🔒 Princípio afetado</div>
+                        <div class="valor principio">Confidencialidade</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ativo 3: Wi-Fi Institucional -->
+            <div class="ativo-card">
+                <div class="cabecalho-ativo">
+                    <h2>📶 Wi-Fi Institucional</h2>
+                </div>
+                <div class="conteudo-ativo">
+                    <div class="detalhe">
+                        <div class="rotulo">⚠️ Risco:</div>
+                        <div class="valor risco">Interceptação de tráfego (ataque man-in-the-middle)</div>
+                        <div class="descricao-risco">
+                            <strong>O que pode acontecer:</strong> Hackers capturam dados trafegados na rede sem criptografia, como senhas, e-mails e conteúdos de navegação.
+                        </div>
+                    </div>
+                    <div class="detalhe">
+                        <div class="rotulo">📉 Impacto</div>
+                        <div class="valor">Roubo de credenciais de acesso, invasão de sistemas internos e exposição de informações confidenciais.</div>
+                    </div>
+                    <div class="detalhe">
+                        <div class="rotulo">🔒 Princípio afetado</div>
+                        <div class="valor principio">Confidencialidade</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
